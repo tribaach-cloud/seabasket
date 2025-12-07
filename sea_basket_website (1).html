@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sea Basket | Maine's Freshest Catch Since 1982</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#003366;--gold:#DAA520;--white:#FFF;--gray:#F8F9FA;--dark:#2C3E50;--red:#C41E3A}
+body{font-family:'Segoe UI',Tahoma,sans-serif;line-height:1.6;color:var(--dark)}
+header{position:fixed;top:0;width:100%;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,0.1);z-index:1000;padding:1rem 2rem}
+.header-container{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.8rem;font-weight:800;color:var(--navy);text-decoration:none}
+.est{font-size:0.85rem;color:var(--gold);font-weight:600;border-left:2px solid var(--gold);padding-left:1rem;margin-left:1rem}
+nav{display:flex;gap:2rem;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:0.95rem;text-transform:uppercase;transition:color 0.3s}
+nav a:hover{color:var(--gold)}
+.order-btn{background:var(--navy);color:var(--white);padding:0.9rem 2.5rem;border-radius:4px;font-weight:700;text-transform:uppercase;transition:all 0.3s;box-shadow:0 4px 15px rgba(0,51,102,0.3)}
+.order-btn:hover{background:var(--gold);transform:translateY(-2px)}
+.hero{margin-top:80px;height:calc(100vh - 80px);background:linear-gradient(rgba(0,33,71,0.4),rgba(0,33,71,0.6)),var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white)}
+.hero-content{max-width:1000px;padding:2rem}
+.badge{display:inline-block;background:var(--gold);color:var(--white);padding:0.5rem 1.5rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-size:4rem;font-weight:900;line-height:1.1;margin-bottom:1.5rem;text-shadow:2px 4px 10px rgba(0,0,0,0.5)}
+.hero p{font-size:1.5rem;margin-bottom:3rem;text-shadow:1px 2px 5px rgba(0,0,0,0.5)}
+.cta{background:var(--gold);color:var(--white);padding:1.2rem 4rem;border-radius:4px;text-decoration:none;font-weight:700;font-size:1.2rem;text-transform:uppercase;display:inline-block;transition:all 0.3s;box-shadow:0 8px 25px rgba(218,165,32,0.4)}
+.cta:hover{transform:translateY(-3px)}
+.contact-bar{background:var(--navy);color:var(--white);padding:2rem;text-align:center}
+.contact-content{max-width:1400px;margin:0 auto;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+.contact-item{display:flex;align-items:center;gap:1rem}
+.icon{font-size:2rem;color:var(--gold)}
+.contact-info h3{font-size:0.85rem;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem}
+.contact-info p{font-size:1.2rem;font-weight:600}
+section{padding:5rem 2rem}
+.container{max-width:1400px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-title{font-size:3rem;color:var(--navy);font-weight:900;margin-bottom:1rem}
+.description{font-size:1.2rem;color:var(--dark);max-width:700px;margin:0 auto}
+.menu{background:var(--gray)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem}
+.menu-cat{background:var(--white);border-radius:8px;padding:2.5rem;box-shadow:0 5px 20px rgba(0,0,0,0.06);transition:transform 0.3s}
+.menu-cat:hover{transform:translateY(-5px)}
+.cat-header{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:3px solid var(--gold)}
+.cat-icon{font-size:2.5rem}
+.cat-header h3{font-size:1.8rem;color:var(--navy);font-weight:800}
+.item{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid #E9ECEF}
+.item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.item-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem}
+.item-head h4{font-size:1.2rem;color:var(--navy);font-weight:700}
+.price{font-size:1.2rem;color:var(--gold);font-weight:800;white-space:nowrap;margin-left:1rem}
+.item p{color:#6C757D;font-size:1rem}
+.pop{display:inline-block;background:var(--red);color:var(--white);padding:0.25rem 0.75rem;border-radius:3px;font-size:0.75rem;font-weight:700;text-transform:uppercase;margin-left:0.5rem}
+.order-section{background:var(--white)}
+.order-box{background:linear-gradient(135deg,var(--navy) 0%,#002147 100%);border-radius:12px;padding:4rem;text-align:center;color:var(--white)}
+.order-box h2{color:var(--white);font-size:2.5rem;margin-bottom:1.5rem}
+.order-box p{font-size:1.2rem;margin-bottom:3rem}
+.order-options{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.option{background:var(--white);color:var(--navy);padding:2rem 3rem;border-radius:8px;text-decoration:none;transition:all 0.3s;min-width:250px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+.option:hover{transform:translateY(-5px)}
+.option-icon{font-size:3rem;margin-bottom:1rem}
+.option h3{font-size:1.5rem;margin-bottom:0.5rem}
+.location{background:var(--gray)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.loc-info{background:var(--white);border-radius:8px;padding:3rem;box-shadow:0 5px 20px rgba(0,0,0,0.06)}
+.loc-info h3{font-size:2rem;color:var(--navy);margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.hours{margin-top:1.5rem}
+.hour-row{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #E9ECEF;font-size:1.1rem}
+.hour-row:last-child{border-bottom:none}
+.day{font-weight:700;color:var(--navy)}
+.time{color:#6C757D;font-weight:600}
+.note{background:#FFF3CD;border-left:4px solid var(--gold);padding:1rem;margin-top:2rem;border-radius:4px}
+.map{height:100%;min-height:500px;background:var(--gray);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--navy)}
+.gallery{background:var(--white)}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.gal-item{height:300px;border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.1);transition:transform 0.3s;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.gal-item:hover{transform:scale(1.03)}
+.gal-item:nth-child(1){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),var(--red)}
+.gal-item:nth-child(2){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),var(--gold)}
+.gal-item:nth-child(3){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),var(--navy)}
+.gal-item:nth-child(4){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),#B8860B}
+.gal-item:nth-child(5){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),#002147}
+.gal-item:nth-child(6){background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),var(--navy)}
+footer{background:var(--navy);color:var(--white);padding:4rem 2rem 2rem}
+.footer-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-section h3{font-size:1.5rem;margin-bottom:1.5rem;color:var(--gold);font-weight:800}
+.foot-section p,.foot-section a{color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:0.75rem;text-decoration:none;display:block}
+.foot-section a:hover{color:var(--gold)}
+.social{display:flex;gap:1rem;margin-top:1.5rem}
+.social a{width:45px;height:45px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all 0.3s;color:var(--white)}
+.social a:hover{background:var(--gold);transform:translateY(-3px)}
+.footer-bottom{max-width:1400px;margin:0 auto;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:rgba(255,255,255,0.6)}
+@media(max-width:768px){
+.hero h1{font-size:2.5rem}
+.section-title{font-size:2rem}
+.menu-grid,.loc-grid,.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="header-container">
+<div><a href="#" class="logo">THE SEA BASKET</a><span class="est">EST. 1982</span></div>
+<nav>
+<a href="#menu">Menu</a>
+<a href="#location">Location</a>
+<a href="#gallery">Gallery</a>
+<a href="#order" class="order-btn">ORDER ONLINE</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="badge">🦞 Maine's Finest Seafood</div>
+<h1>Maine's Freshest Catch Since 1982</h1>
+<p>Authentic New England seafood served with tradition and pride</p>
+<a href="#order" class="cta">ORDER ONLINE</a>
+</div>
+</section>
+
+<div class="contact-bar">
+<div class="contact-content">
+<div class="contact-item">
+<div class="icon">📞</div>
+<div class="contact-info"><h3>Call Us</h3><p>(207) 555-FISH</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">📍</div>
+<div class="contact-info"><h3>Visit Us</h3><p>123 Harbor Drive, Portland, ME 04101</p></div>
+</div>
+</div>
+</div>
+
+<section class="menu" id="menu">
+<div class="container">
+<div class="section-header">
+<div class="badge">Our Menu</div>
+<h2 class="section-title">Fresh Daily Catches</h2>
+<p class="description">Locally sourced seafood prepared with care and expertise</p>
+</div>
+<div class="menu-grid">
+<div class="menu-cat">
+<div class="cat-header"><span class="cat-icon">🦞</span><h3>Rolls & Sandwiches</h3></div>
+<div class="item">
+<div class="item-head"><h4>Maine Lobster Roll<span class="pop">Popular</span></h4><span class="price">$24.99</span></div>
+<p>Fresh lobster meat on a toasted roll with drawn butter or mayo</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Fried Clam Roll</h4><span class="price">$18.99</span></div>
+<p>Crispy whole belly clams on a soft roll with tartar sauce</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Crab Cake Sandwich</h4><span class="price">$19.99</span></div>
+<p>Jumbo lump crab cake with lettuce, tomato, and remoulade</p>
+</div>
+</div>
+
+<div class="menu-cat">
+<div class="cat-header"><span class="cat-icon">🍤</span><h3>Fried Baskets</h3></div>
+<div class="item">
+<div class="item-head"><h4>Fisherman's Basket</h4><span class="price">$28.99</span></div>
+<p>Haddock, shrimp, scallops, and clams served with fries and coleslaw</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Whole Belly Clams</h4><span class="price">$22.99</span></div>
+<p>Fresh clams fried to golden perfection with fries</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Fish & Chips</h4><span class="price">$17.99</span></div>
+<p>Beer-battered haddock with hand-cut fries and tartar sauce</p>
+</div>
+</div>
+
+<div class="menu-cat">
+<div class="cat-header"><span class="cat-icon">🥘</span><h3>Chowders</h3></div>
+<div class="item">
+<div class="item-head"><h4>Clam Chowder<span class="pop">Popular</span></h4><span class="price">$9.99</span></div>
+<p>Creamy New England style with fresh clams and potatoes</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Lobster Bisque</h4><span class="price">$12.99</span></div>
+<p>Rich and creamy with chunks of fresh lobster meat</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Seafood Stew</h4><span class="price">$14.99</span></div>
+<p>Mixed seafood in a savory tomato broth</p>
+</div>
+</div>
+
+<div class="menu-cat">
+<div class="cat-header"><span class="cat-icon">🍰</span><h3>Desserts</h3></div>
+<div class="item">
+<div class="item-head"><h4>Whoopie Pie</h4><span class="price">$5.99</span></div>
+<p>Classic Maine treat with cream filling</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Blueberry Pie</h4><span class="price">$6.99</span></div>
+<p>Made with fresh Maine wild blueberries</p>
+</div>
+<div class="item">
+<div class="item-head"><h4>Key Lime Pie</h4><span class="price">$6.99</span></div>
+<p>Tangy and refreshing with graham cracker crust</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="order-section" id="order">
+<div class="container">
+<div class="order-box">
+<h2>Order Online Now</h2>
+<p>Choose your preferred delivery or pickup option</p>
+<div class="order-options">
+<a href="#" class="option">
+<div class="option-icon">🚗</div>
+<h3>Pickup</h3>
+<p>Order ahead for pickup</p>
+</a>
+<a href="#" class="option">
+<div class="option-icon">🚚</div>
+<h3>Delivery</h3>
+<p>Via DoorDash & Uber Eats</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="location" id="location">
+<div class="container">
+<div class="section-header">
+<div class="badge">Visit Us</div>
+<h2 class="section-title">Hours & Location</h2>
+<p class="description">Come visit us at our Portland location</p>
+</div>
+<div class="loc-grid">
+<div class="loc-info">
+<h3><span class="icon">🕐</span>Hours</h3>
+<div class="hours">
+<div class="hour-row"><span class="day">Monday</span><span class="time">11:00 AM - 9:00 PM</span></div>
+<div class="hour-row"><span class="day">Tuesday</span><span class="time">11:00 AM - 9:00 PM</span></div>
+<div class="hour-row"><span class="day">Wednesday</span><span class="time">11:00 AM - 9:00 PM</span></div>
+<div class="hour-row"><span class="day">Thursday</span><span class="time">11:00 AM - 9:00 PM</span></div>
+<div class="hour-row"><span class="day">Friday</span><span class="time">11:00 AM - 10:00 PM</span></div>
+<div class="hour-row"><span class="day">Saturday</span><span class="time">11:00 AM - 10:00 PM</span></div>
+<div class="hour-row"><span class="day">Sunday</span><span class="time">12:00 PM - 8:00 PM</span></div>
+</div>
+<div class="note"><strong>⚠️ Seasonal Hours:</strong> Hours may vary during holidays and off-season. Call ahead to confirm.</div>
+</h3>
+</div>
+<div class="map">🗺️ Map</div>
+</div>
+</div>
+</section>
+
+<section class="gallery" id="gallery">
+<div class="container">
+<div class="section-header">
+<div class="badge">Gallery</div>
+<h2 class="section-title">See What We Serve</h2>
+<p class="description">A visual taste of our fresh seafood and atmosphere</p>
+</div>
+<div class="gal-grid">
+<div class="gal-item">🦞</div>
+<div class="gal-item">🍤</div>
+<div class="gal-item">🐟</div>
+<div class="gal-item">🦀</div>
+<div class="gal-item">🏠</div>
+<div class="gal-item">🌊</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="foot-section">
+<h3>THE SEA BASKET</h3>
+<p>Since 1982, we've been serving Maine's freshest seafood with pride. Our commitment to quality and tradition has made us a beloved local favorite.</p>
+<div class="social">
+<a href="#">📘</a>
+<a href="#">📷</a>
+<a href="#">🐦</a>
+</div>
+</div>
+<div class="foot-section">
+<h3>Quick Links</h3>
+<a href="#menu">Menu</a>
+<a href="#order">Order Online</a>
+<a href="#location">Location</a>
+<a href="#gallery">Gallery</a>
+</div>
+<div class="foot-section">
+<h3>Contact</h3>
+<p>📞 (207) 555-FISH</p>
+<p>📧 info@seabasket.com</p>
+<p>📍 123 Harbor Drive<br>Portland, ME 04101</p>
+</div>
+<div class="foot-section">
+<h3>Hours</h3>
+<p>Mon-Thu: 11AM-9PM</p>
+<p>Fri-Sat: 11AM-10PM</p>
+<p>Sunday: 12PM-8PM</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 The Sea Basket. All rights reserved. Made with ❤️ in Maine</p>
+</div>
+</footer>
+</body>
+</html>
